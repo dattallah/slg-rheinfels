@@ -403,3 +403,45 @@ p { margin: 0 0 1em; }
   .contact { display: grid; grid-template-columns: 1fr 1.2fr; gap: 32px; align-items: center; padding: 48px; }
   .contact-list { margin: 0; grid-template-columns: 1fr; }
 }
+
+/* ---------- Disziplinen: aufklappbar ---------- */
+.disc-item { border-bottom: 1px dashed var(--line); }
+.disc-item:last-of-type { border-bottom: 0; }
+.disc-item summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px;
+  padding: 12px 0; min-height: 48px;
+}
+.disc-item summary::-webkit-details-marker { display: none; }
+.disc-item summary span { flex: 1; }
+.disc-item summary::after {
+  content: ''; width: 9px; height: 9px; flex-shrink: 0; margin-right: 4px;
+  border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg) translateY(-3px); transition: transform .2s;
+}
+.disc-item[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+.disc-item summary:hover span { color: var(--accent-strong); }
+.disc-item abbr { text-decoration: none; font-family: var(--display); font-weight: 700; font-size: .85rem; color: var(--accent-strong); white-space: nowrap; }
+.disc.lang .disc-item abbr { color: var(--steel); }
+.disc-body { padding: 2px 0 16px; font-size: .92rem; }
+.disc-body p { margin: 0 0 10px; color: #343C49; }
+.disc-body dl { display: grid; grid-template-columns: 1fr; gap: 2px 14px; margin: 0 0 10px; background: var(--bg); border-radius: 10px; padding: 10px 12px; }
+.disc-body dt { font-weight: 600; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-top: 6px; }
+.disc-body dt:first-child { margin-top: 0; }
+.disc-body dd { margin: 0; }
+.disc-src { font-size: .8rem; color: var(--muted) !important; }
+@media (min-width: 640px) {
+  .disc-body dl { grid-template-columns: max-content 1fr; }
+  .disc-body dt { margin-top: 0; padding-top: 2px; }
+}
+.handbook {
+  margin-top: 18px; padding: 18px; border-radius: var(--radius);
+  background: var(--steel-soft); border: 1px solid #C9D8E8; display: grid; gap: 14px;
+}
+.handbook b { font-family: var(--display); font-size: 1.1rem; }
+.handbook p { margin: 6px 0 0; color: var(--muted); font-size: .92rem; }
+.handbook-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.handbook-links .btn { flex: 1 1 180px; }
+@media (min-width: 960px) {
+  .handbook { grid-template-columns: 1fr auto; align-items: center; padding: 22px 26px; }
+  .handbook-links .btn { flex: 0 0 auto; }
+}
