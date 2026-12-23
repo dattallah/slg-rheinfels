@@ -9,10 +9,11 @@ slg-rheinfels.de. Bis zum Umzug Änderungen **in beiden Repos** machen oder nur 
 
 ## Dateien
 
-- `index.html` – Onepager: Verein, Schießstätten, Disziplinen, Termine 2026, Erfolge, Gemeinschaft, Links, Kontakt
+- `index.html` – Onepager: Verein, Schießstätten, Disziplinen, Termine 2027, Erfolge, Gemeinschaft, Links, Kontakt
 - `impressum.html` – Impressum (§ 5 DDG) & Datenschutz
 - `main.js` – Navigation und Terminkalender. Die Termine stehen im Array `RAW`
-  (aus `download/SLG-Rheinfels-Kalender-2026.pdf`, Stand 28.01.2026). Für 2027 Array und PDF tauschen.
+  (aus dem GMX-Kalender des Vereins, Stand 23.12.2026). Für das nächste Jahr `YEAR`, Array und
+  `download/SLG-Rheinfels-Kalender-2027.pdf` tauschen, dazu Jahreszahlen und `main.js?v=` in `index.html`.
 - `style.css` – Farben als Variablen in `:root` (Logo-Orange `--accent`, Blau `--steel`)
 - `ANLEITUNG-IONOS.md` – Schritt-für-Schritt-Anleitung für den Webmaster (DNS bei 1&1/IONOS)
 

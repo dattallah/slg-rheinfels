@@ -29,29 +29,30 @@
     reveals.forEach(function (el) { el.classList.add('in'); });
   }
 
-  /* ---------- Termine 2026 (Quelle: SLG-Kalender, Stand 28.01.2026) ---------- */
+  /* ---------- Termine 2027 (Quelle: GMX-Kalender der SLG, Stand 23.12.2026) ---------- */
+  var YEAR = 2027;
   var TYPES = {
     pesch:   { title: 'Pesch',                  time: '19:00–22:00 Uhr', place: 'Köln-Pesch · Kurzwaffe 25 m Präzision' },
     peschSa: { title: 'Pesch Samstag',          time: '15:00–18:00 Uhr', place: 'Köln-Pesch · Mehrdistanz', cat: 'pesch' },
-    ald:     { title: 'Aldenhoven',             time: '19:00–21:00 Uhr', place: 'Schieß Sport Centrum Aldenhoven' },
-    aldLw:   { title: 'Aldenhoven + Langwaffe', time: '19:00–21:00 Uhr', place: 'Aldenhoven · Langwaffe 100 m', cat: 'ald' },
+    ald:     { title: 'Aldenhoven',             time: '19:00–21:00 Uhr', place: 'Schieß Sport Centrum Aldenhoven · Mehrdistanz' },
+    aldLw:   { title: 'Aldenhoven + Langwaffe', time: '19:00–21:00 Uhr', place: 'Aldenhoven · Mehrdistanz und Langwaffe 100 m', cat: 'ald' },
     flinte:  { title: 'Flinte',                 time: '',                place: 'Ahrweiler (Tontaube)' },
     verein:  { title: '',                       time: '',                place: '' }
   };
   // [Monat, Tag, Typ, optional: Uhrzeit/Titel]
   var RAW = [
-    [1,14,'aldLw'],[1,19,'pesch'],[1,26,'pesch'],[1,28,'ald'],
-    [2,2,'pesch'],[2,7,'peschSa'],[2,11,'aldLw'],[2,16,'pesch'],[2,25,'ald'],
-    [3,2,'pesch'],[3,7,'peschSa'],[3,11,'aldLw'],[3,23,'pesch'],[3,25,'ald'],
-    [4,4,'flinte','ab 09:00 Uhr'],[4,6,'pesch'],[4,8,'aldLw'],[4,20,'pesch'],[4,22,'ald'],[4,25,'peschSa'],
-    [5,4,'pesch'],[5,6,'aldLw'],[5,9,'peschSa'],[5,16,'flinte','ab 14:00 Uhr'],[5,18,'pesch'],[5,20,'ald'],
-    [6,1,'pesch'],[6,6,'peschSa'],[6,10,'aldLw'],[6,22,'pesch'],[6,24,'ald'],
-    [7,6,'pesch'],[7,8,'aldLw'],[7,11,'peschSa'],[7,18,'flinte','ab 09:00 Uhr'],[7,20,'pesch'],
-    [8,3,'pesch'],[8,5,'aldLw'],[8,17,'pesch'],[8,29,'verein','Sommerfest'],
-    [9,7,'pesch'],[9,9,'aldLw'],[9,12,'peschSa'],[9,21,'pesch'],[9,23,'ald'],
-    [10,5,'pesch'],[10,7,'aldLw'],[10,10,'peschSa'],[10,17,'flinte','ab 14:00 Uhr'],[10,19,'pesch'],[10,21,'ald'],
-    [11,2,'pesch'],[11,4,'aldLw'],[11,7,'peschSa'],[11,16,'pesch'],[11,18,'ald'],
-    [12,5,'peschSa'],[12,7,'pesch'],[12,9,'aldLw'],[12,12,'verein','Weihnachtsfeier'],[12,21,'pesch']
+    [1,9,'peschSa'],[1,11,'pesch'],[1,13,'ald'],[1,18,'pesch'],[1,25,'pesch'],[1,27,'aldLw'],
+    [2,1,'pesch'],[2,8,'pesch'],[2,10,'ald'],[2,13,'peschSa'],[2,22,'pesch'],[2,24,'aldLw'],
+    [3,8,'pesch'],[3,10,'ald'],[3,13,'peschSa'],[3,22,'pesch'],[3,24,'aldLw'],[3,27,'flinte','09:00–13:00 Uhr'],
+    [4,3,'peschSa','12:00–15:00 Uhr'],[4,12,'pesch'],[4,14,'ald'],[4,19,'pesch'],[4,26,'pesch'],[4,28,'aldLw'],
+    [5,8,'peschSa'],[5,10,'pesch'],[5,12,'ald'],[5,24,'pesch'],[5,26,'aldLw'],
+    [6,5,'flinte','09:00–13:00 Uhr'],[6,7,'pesch'],[6,9,'ald'],[6,12,'verein','Sommerfest'],[6,12,'peschSa'],[6,21,'pesch'],[6,23,'aldLw'],
+    [7,5,'pesch'],[7,10,'peschSa'],[7,19,'pesch'],[7,24,'flinte','14:00–18:00 Uhr'],[7,28,'aldLw'],
+    [8,9,'pesch'],[8,14,'peschSa'],[8,23,'pesch'],[8,25,'aldLw'],[8,28,'flinte','09:00–13:00 Uhr'],
+    [9,11,'flinte','14:00–18:00 Uhr'],[9,13,'pesch'],[9,15,'ald'],[9,25,'peschSa','14:00–17:00 Uhr'],[9,27,'pesch'],[9,29,'aldLw'],
+    [10,4,'pesch'],[10,9,'peschSa'],[10,13,'ald'],[10,16,'peschSa','14:00–18:00 Uhr'],[10,18,'pesch'],[10,27,'aldLw'],
+    [11,8,'pesch'],[11,10,'ald'],[11,13,'peschSa'],[11,22,'pesch'],[11,24,'aldLw'],
+    [12,8,'aldLw'],[12,11,'verein','Weihnachtsfeier'],[12,11,'peschSa'],[12,13,'pesch'],[12,27,'pesch']
   ];
   var MONTHS = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
   var WD = ['So','Mo','Di','Mi','Do','Fr','Sa'];
@@ -61,7 +62,7 @@
     var t = TYPES[r[2]];
     var isVerein = r[2] === 'verein';
     return {
-      date: new Date(2026, r[0] - 1, r[1]),
+      date: new Date(YEAR, r[0] - 1, r[1]),
       cat: t.cat || r[2],
       title: isVerein ? r[3] : t.title,
       time: isVerein ? '' : (r[3] || t.time),
@@ -103,7 +104,7 @@
       return (filter === 'all' || e.cat === filter) && (past || e.date >= today);
     });
     if (!list.length) {
-      cal.appendChild(el('p', 'empty', past ? 'Keine Termine in dieser Kategorie.' : 'Für 2026 stehen in dieser Kategorie keine weiteren Termine an. Der Kalender 2027 folgt.'));
+      cal.appendChild(el('p', 'empty', past ? 'Keine Termine in dieser Kategorie.' : 'Für ' + YEAR + ' stehen in dieser Kategorie keine weiteren Termine an. Der Kalender ' + (YEAR + 1) + ' folgt.'));
       return;
     }
     var currentMonth = -1, ul = null;
@@ -111,7 +112,7 @@
       if (e.date.getMonth() !== currentMonth) {
         currentMonth = e.date.getMonth();
         var wrap = el('div', 'month');
-        wrap.appendChild(el('h3', null, MONTHS[currentMonth] + ' 2026'));
+        wrap.appendChild(el('h3', null, MONTHS[currentMonth] + ' ' + YEAR));
         ul = el('ul', 'events');
         wrap.appendChild(ul);
         cal.appendChild(wrap);
