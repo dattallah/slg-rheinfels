@@ -1,7 +1,7 @@
 # Anleitung für den Webmaster: slg-rheinfels.de auf GitHub Pages umstellen
 
 **Ziel:** Die Domain `slg-rheinfels.de` bleibt bei 1&1/IONOS. Nur die DNS-Einträge werden so geändert, dass die neue
-Website von GitHub Pages ausgeliefert wird (inklusive HTTPS). Der Code liegt im Repository `dattallah/slg-rheinfels`.
+Website von GitHub Pages ausgeliefert wird (inklusive HTTPS). Der Code liegt im Repository `slgrheinfels/slg-rheinfels`.
 
 **Dauer:** ca. 20 Minuten Arbeit bei IONOS. Danach 1–24 Stunden Wartezeit, bis alles weltweit umgestellt ist.
 
@@ -27,7 +27,7 @@ Daniel schickt dafür **Host-Namen und Wert** (aus GitHub → Settings → Pages
 
 | Typ | Host-Name | Wert |
 |---|---|---|
-| TXT | `_github-pages-challenge-dattallah` | *(Zeichenkette von Daniel)* |
+| TXT | `_github-pages-challenge-slgrheinfels` | *(Zeichenkette von Daniel)* |
 
 Im Reiter **DNS**: **Record hinzufügen** → **TXT** → Host-Name und Wert eintragen → TTL **1 Stunde** → **Speichern**.
 Dann Daniel Bescheid geben; er klickt in GitHub auf „Verify“.
@@ -67,9 +67,9 @@ Jeweils **Record hinzufügen** → Typ wählen → Werte eintragen → TTL **1 S
 | AAAA | `@` | `2606:50c0:8001::153` |
 | AAAA | `@` | `2606:50c0:8002::153` |
 | AAAA | `@` | `2606:50c0:8003::153` |
-| CNAME | `www` | `dattallah.github.io` |
+| CNAME | `www` | `slgrheinfels.github.io` |
 
-- Beim CNAME **nur** `dattallah.github.io` eintragen, **ohne** `/slg-rheinfels` und ohne `https://`.
+- Beim CNAME **nur** `slgrheinfels.github.io` eintragen, **ohne** `/slg-rheinfels` und ohne `https://`.
 - Falls IONOS nur einen A-Eintrag für `@` zulässt: nur `185.199.108.153` eintragen (funktioniert, nur ohne Ausfallreserve).
   Dasselbe gilt für AAAA mit `2606:50c0:8000::153`.
 
@@ -81,7 +81,7 @@ Kurze Nachricht „DNS umgestellt“ mit Uhrzeit. Er schaltet nach der Zertifika
 ## Schritt 4: Kontrolle (nach ca. 1 Stunde)
 
 1. https://dnschecker.org öffnen, `slg-rheinfels.de` eingeben, Typ **A** → überall sollten die vier `185.199.x.153`-Adressen stehen.
-   Dasselbe mit Typ **AAAA** und mit `www.slg-rheinfels.de` (Typ **CNAME** → `dattallah.github.io`).
+   Dasselbe mit Typ **AAAA** und mit `www.slg-rheinfels.de` (Typ **CNAME** → `slgrheinfels.github.io`).
 2. Im Browser `http://slg-rheinfels.de` und `http://www.slg-rheinfels.de` öffnen → beide zeigen die neue Seite.
 3. Spätestens nach 24 Stunden muss `https://slg-rheinfels.de` mit Schloss-Symbol laufen.
 

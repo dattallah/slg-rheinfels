@@ -3,9 +3,9 @@
 Heller, mobil-optimierter Neubau von http://www.slg-rheinfels.de.
 Statisches HTML/CSS/JS, kein Build-Schritt, Schriften lokal (keine Google-Fonts-Anfragen).
 
-**Aktueller Stand:** Die Seite läuft noch als Projekt unter https://attallah.de/slg-rheinfels/
-(Ordner `slg-rheinfels/` im Repo `dattallah.github.io`). Dieses Repo ist die künftige eigenständige Quelle für
-slg-rheinfels.de. Bis zum Umzug Änderungen **in beiden Repos** machen oder nur hier und dann rüberkopieren.
+**Aktueller Stand:** Dieses Repo gehört dem GitHub-Konto `slgrheinfels` und ist die Hauptquelle; `dattallah` arbeitet als
+Collaborator mit. Bis zur Domain-Umstellung läuft eine Kopie unter https://attallah.de/slg-rheinfels/
+(Ordner `slg-rheinfels/` im Repo `dattallah.github.io`). Bis dahin Änderungen in beide Repos übernehmen.
 
 ## Dateien
 
@@ -23,16 +23,13 @@ Vorstand laut Registereintrag 2024: Kläs, Lehnardt, Müller.
 
 ## Go-Live auf slg-rheinfels.de (Checkliste)
 
-**Achtung:** GitHub Pages für dieses Repo erst am Umstellungstag aktivieren. Ein aktives Pages-Projekt mit gleichem Namen
-überlagert `attallah.de/slg-rheinfels/`, und mit Custom Domain leitet es dorthin um, bevor das DNS steht.
+Pages-Einstellungen gehen nur mit dem Login `slgrheinfels`.
 
-1. Datei `CNAME` mit Inhalt `slg-rheinfels.de` anlegen.
-2. In `index.html` und `impressum.html` die Zeile `<meta name="robots" content="noindex">` entfernen.
-3. Footer-Link „Neugestaltung · attallah.de“ entfernen oder ändern.
-4. Settings → Pages: „Deploy from a branch“, `main`, `/ (root)`; Custom domain `slg-rheinfels.de`.
-5. Webmaster stellt DNS um (siehe `ANLEITUNG-IONOS.md`).
-6. Nach Zertifikatsausstellung „Enforce HTTPS“ aktivieren.
-7. Im Repo `dattallah.github.io` den Ordner `slg-rheinfels/` löschen und den Kartenlink auf https://slg-rheinfels.de ändern.
+1. Erledigt: `CNAME` angelegt, `noindex` entfernt.
+2. Settings → Pages: „Deploy from a branch“, `main`, `/ (root)`; Custom domain `slg-rheinfels.de`.
+3. DNS bei IONOS umstellen (siehe `ANLEITUNG-IONOS.md`), `www` als CNAME auf `slgrheinfels.github.io`.
+4. Nach Zertifikatsausstellung „Enforce HTTPS“ aktivieren.
+5. Im Repo `dattallah.github.io` den Ordner `slg-rheinfels/` löschen und den Kartenlink auf https://slg-rheinfels.de ändern.
 
 ## Vor dem Go-Live mit dem Verein klären
 - Bildrechte und Einverständnis der abgebildeten Personen.
