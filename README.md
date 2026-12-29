@@ -4,8 +4,8 @@ Heller, mobil-optimierter Neubau von http://www.slg-rheinfels.de.
 Statisches HTML/CSS/JS, kein Build-Schritt, Schriften lokal (keine Google-Fonts-Anfragen).
 
 **Aktueller Stand:** Dieses Repo gehört dem GitHub-Konto `slgrheinfels` und ist die Hauptquelle; `dattallah` arbeitet als
-Collaborator mit. Bis zur Domain-Umstellung läuft eine Kopie unter https://attallah.de/slg-rheinfels/
-(Ordner `slg-rheinfels/` im Repo `dattallah.github.io`). Bis dahin Änderungen in beide Repos übernehmen.
+Collaborator mit. Live unter https://slg-rheinfels.de (GitHub Pages, `main`);
+https://attallah.de/slg-rheinfels/ leitet nur noch dorthin weiter.
 
 ## Dateien
 
